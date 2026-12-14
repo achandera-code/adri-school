@@ -16,6 +16,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
+    height: 100%;
     min-height: 100%;
     font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
     background: var(--navy-950);
@@ -40,7 +41,7 @@
       radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.14) 0%, transparent 46%),
       linear-gradient(160deg, rgba(6, 15, 34, 0.80) 0%, rgba(12, 26, 56, 0.72) 50%, rgba(5, 12, 28, 0.92) 100%);
   }
-  .stage {
+  #homeView {
     position: relative;
     z-index: 2;
     min-height: 100vh;
@@ -170,19 +171,62 @@
     font-size: 0.75rem;
     color: rgba(203, 213, 225, 0.78);
   }
-  #loader {
+
+  /* Full-Screen Clean Iframe Portal Wrapper (Hides Google Apps Script Banner!) */
+  #portalWrap {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 20;
     display: none;
+    flex-direction: column;
+    background: #061024;
+  }
+  #portalWrap.active {
+    display: flex;
+  }
+  #portalFrame {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #061024;
+  }
+  .fab-home {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: rgba(11, 23, 49, 0.90);
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    color: #fde047;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+  }
+  #frameLoader {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(6, 16, 36, 0.78);
+    background: rgba(6, 16, 36, 0.84);
     backdrop-filter: blur(8px);
   }
-  #loader.show { display: flex; }
+  #frameLoader.hidden {
+    display: none;
+  }
   .loader-box {
-    background: rgba(11, 23, 49, 0.94);
+    background: rgba(11, 23, 49, 0.95);
     border: 1.5px solid rgba(251, 191, 36, 0.55);
     color: #fde047;
     padding: 16px 24px;
@@ -197,7 +241,7 @@
   <div class="campus-bg" aria-hidden="true"></div>
   <div class="campus-ov" aria-hidden="true"></div>
 
-  <main class="stage">
+  <main id="homeView">
     <section class="royal-card" aria-label="શાળા ડિજિટલ પોર્ટલ લોગીન">
       <div class="logo-wrap">
         <div class="logo-ring">
@@ -246,18 +290,24 @@
     </section>
   </main>
 
-  <div id="loader"><div class="loader-box" id="loaderTxt">ખૂલી રહ્યું છે...</div></div>
+  <div id="portalWrap">
+    <iframe id="portalFrame" src="about:blank" allow="clipboard-read; clipboard-write" allowfullscreen></iframe>
+    <button type="button" class="fab-home" onclick="goHome()">🏠 હોમ</button>
+    <div id="frameLoader" class="hidden"><div class="loader-box" id="loaderTxt">ખૂલી રહ્યું છે...</div></div>
+  </div>
 
   <script>
-    const RESULT_PORTAL_URL = "https://script.google.com/macros/s/AKfycbwAM3rHn6hnIKYYo8qKykxmxRNw6XC3ZNoqeicDmr4OEdE8qJnRPF4adDCj1QsdeJTj0g/exec";
-    const TEACHER_PORTAL_URL = "https://script.google.com/macros/s/AKfycbxLxvtc_AN0vEpUSLz-HsUqOa9vbhjmFdpco5-t78aie7Zr2pGjMU7pVWT-bLagUlYQ/exec";
-    function openPortal(target) {
-      const el = document.getElementById("loader");
-      const t = document.getElementById("loaderTxt");
-      if (t) t.textContent = target === "result" ? "પરિણામ પોર્ટલ ખૂલી રહ્યું છે..." : "શિક્ષક પોર્ટલ ખૂલી રહ્યું છે...";
-      if (el) el.classList.add("show");
-      window.location.href = target === "result" ? RESULT_PORTAL_URL : TEACHER_PORTAL_URL;
-    }
+    const PORTAL_URLS = {
+      result: "https://script.google.com/macros/s/AKfycbwAM3rHn6hnIKYYo8qKykxmxRNw6XC3ZNoqeicDmr4OEdE8qJnRPF4adDCj1QsdeJTj0g/exec",
+      teacher: "https://script.google.com/macros/s/AKfycbxLxvtc_AN0vEpUSLz-HsUqOa9vbhjmFdpco5-t78aie7Zr2pGjMU7pVWT-bLagUlYQ/exec"
+    };
+
+    const homeView = document.getElementById("homeView");
+    const portalWrap = document.getElementById("portalWrap");
+    const portalFrame = document.getElementById("portalFrame");
+    const frameLoader = document.getElementById("frameLoader");
+    const loaderTxt = document.getElementById("loaderTxt");
+
     function setRoleTab(role) {
       const isT = role === "teacher";
       document.getElementById("tabTeacher").classList.toggle("active", isT);
@@ -265,6 +315,53 @@
       document.getElementById("teacherPane").style.display = isT ? "block" : "none";
       document.getElementById("studentPane").style.display = isT ? "none" : "block";
     }
+
+    portalFrame.addEventListener("load", function () {
+      if (portalFrame.src && portalFrame.src !== "about:blank") {
+        frameLoader.classList.add("hidden");
+      }
+    });
+
+    function openPortal(mode, skipHistory) {
+      const url = PORTAL_URLS[mode];
+      if (!url) return;
+      loaderTxt.textContent = mode === "result"
+        ? "પરિણામ પોર્ટલ ખૂલી રહ્યું છે..."
+        : "શિક્ષક પોર્ટલ ખૂલી રહ્યું છે...";
+      frameLoader.classList.remove("hidden");
+      homeView.style.display = "none";
+      portalWrap.classList.add("active");
+      portalFrame.src = url;
+      if (!skipHistory && window.history && window.history.pushState) {
+        try { window.history.pushState({ portal: mode }, "", "?page=" + mode); } catch (e) {}
+      }
+    }
+
+    function goHome(skipHistory) {
+      portalWrap.classList.remove("active");
+      homeView.style.display = "flex";
+      portalFrame.src = "about:blank";
+      frameLoader.classList.add("hidden");
+      if (!skipHistory && window.history && window.history.pushState) {
+        try { window.history.pushState({ portal: null }, "", window.location.pathname); } catch (e) {}
+      }
+    }
+
+    window.addEventListener("popstate", function (ev) {
+      const st = ev.state && ev.state.portal;
+      if (st === "result" || st === "teacher") {
+        openPortal(st, true);
+      } else {
+        goHome(true);
+      }
+    });
+
+    (function initFromQuery() {
+      try {
+        const p = new URLSearchParams(window.location.search).get("page");
+        if (p === "result" || p === "teacher") openPortal(p, true);
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
