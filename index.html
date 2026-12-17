@@ -8,23 +8,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
+
   :root {
+    --page-bg: #f0f5ff;
     --navy: #0b2265;
-    --blue: #1d56c9;
-    --bg: #eef3fb;
+    --blue: #1d4ed8;
+    --gold: #f59e0b;
     --surface: #ffffff;
-    --text: #111c33;
-    --muted: #5c6b84;
+    --text: #0f172a;
+    --muted: #64748b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     min-height: 100%;
     height: 100%;
     font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
-    background:
-      radial-gradient(circle at 0% 0%, rgba(29, 86, 201, 0.10), transparent 40%),
-      radial-gradient(circle at 100% 0%, rgba(209, 59, 130, 0.08), transparent 40%),
-      var(--bg);
+    background-color: var(--page-bg);
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(29, 78, 216, 0.10), transparent 42%),
+      radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.08), transparent 40%);
     color: var(--text);
   }
   .stage {
@@ -40,45 +42,47 @@
     background: var(--surface);
     border-radius: 26px;
     overflow: hidden;
-    border: 1px solid #dbe4f3;
+    border: 1.5px solid #dbe4f3;
     box-shadow: 0 18px 44px rgba(11, 34, 101, 0.12), 0 4px 12px rgba(11, 34, 101, 0.06);
   }
   .card-hdr {
-    background: linear-gradient(135deg, #061540 0%, #0f358e 52%, #1f5fd6 100%);
+    background: linear-gradient(135deg, #0b2265 0%, #163b9c 55%, #1d4ed8 100%);
     color: #ffffff;
     text-align: center;
     padding: 26px 20px 22px;
+    border-bottom: 3px solid #f59e0b;
   }
   .logo-ring {
     width: 86px;
     height: 86px;
     margin: 0 auto 12px;
     border-radius: 50%;
-    padding: 3px;
+    padding: 3.5px;
     background: linear-gradient(135deg, #fde047, #f59e0b);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
   }
   .logo-ring img {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: #fff;
+    background: #ffffff;
     object-fit: cover;
     display: block;
   }
-  .school-name {
-    font-size: 1.32rem;
-    font-weight: 800;
-    margin-bottom: 4px;
+  .school-name { font-size: 1.32rem; font-weight: 800; margin-bottom: 4px; }
+  .school-sub { font-size: 0.84rem; color: #dbeafe; font-weight: 500; }
+  .udise-pill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ffffff;
   }
-  .school-sub {
-    font-size: 0.84rem;
-    color: #dbeafe;
-    font-weight: 500;
-  }
-  .card-body {
-    padding: 22px 20px 20px;
-  }
+  .card-body { padding: 22px 20px 20px; }
   .role-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -86,7 +90,7 @@
     padding: 5px;
     border-radius: 14px;
     background: #eef3fb;
-    border: 1px solid #d5e0f2;
+    border: 1px solid #cfe0ff;
     margin-bottom: 16px;
   }
   .role-tab {
@@ -110,42 +114,44 @@
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    padding: 16px;
+    padding: 15px 16px;
     margin-bottom: 16px;
   }
-  .inner-box h3 {
-    font-size: 1rem;
-    font-weight: 800;
-    color: #0b2265;
-    margin-bottom: 6px;
-  }
-  .inner-box p {
-    font-size: 0.85rem;
-    line-height: 1.55;
-    color: #475569;
-  }
+  .inner-box h3 { font-size: 0.98rem; font-weight: 800; color: #0b2265; margin-bottom: 6px; }
+  .inner-box p { font-size: 0.84rem; line-height: 1.55; color: #475569; }
   .btn-go {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     width: 100%;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-radius: 14px;
     border: none;
+    text-decoration: none;
     font-family: inherit;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 800;
     color: #ffffff;
-    background: linear-gradient(135deg, #0b2265, #1d56c9);
-    box-shadow: 0 8px 20px rgba(29, 86, 201, 0.28);
+    background: linear-gradient(135deg, #0b2265, #1d4ed8);
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
     cursor: pointer;
     transition: transform 0.15s ease;
   }
   .btn-go:active { transform: scale(0.98); }
   .btn-go.result-btn {
     background: linear-gradient(135deg, #047857, #059669);
-    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.26);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+  }
+  .btn-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
   }
   .foot-meta {
     text-align: center;
@@ -155,11 +161,12 @@
     padding-top: 12px;
     border-top: 1px solid #e2e8f0;
   }
+
   #portalWrap {
     position: fixed;
     inset: 0;
     display: none;
-    background: #eef3fb;
+    background: #f0f5ff;
     z-index: 50;
   }
   #portalWrap.active { display: block; }
@@ -168,22 +175,22 @@
     height: 100%;
     border: 0;
     display: block;
-    background: #eef3fb;
+    background: #f0f5ff;
   }
   .fab-home {
     position: fixed;
     bottom: 14px;
     left: 14px;
     z-index: 99999;
-    background: #0b2265;
+    background: linear-gradient(135deg, #0b2265, #1d4ed8);
     color: #ffffff;
-    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border: 1.5px solid #f59e0b;
     border-radius: 999px;
     padding: 9px 15px;
     font-family: inherit;
     font-size: 13px;
     font-weight: 800;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 4px 14px rgba(11, 34, 101, 0.30);
     cursor: pointer;
   }
   #frameLoader {
@@ -216,6 +223,7 @@
         </div>
         <div class="school-name">શ્રી પે સેન્ટર શાળા આદ્રી</div>
         <div class="school-sub">ડિજિટલ શાળા પોર્ટલ • શૈક્ષણિક વર્ષ 2026-27</div>
+        <div class="udise-pill">તા. વેરાવળ • જિ. ગીર સોમનાથ • UDISE: 24300201601</div>
       </div>
 
       <div class="card-body">
@@ -227,12 +235,10 @@
         <div id="studentPane">
           <div class="inner-box">
             <h3>📊 ઓનલાઇન વિદ્યાર્થી પરિણામ પોર્ટલ</h3>
-            <p>
-              વાલીઓ અને વિદ્યાર્થીઓ બાલવાટિકા થી ધોરણ 8 સુધીના સત્રાંત/વાર્ષિક પરિણામ અને પ્રગતિ અહેવાલ સીધા મોબાઇલ પર જોઈ અને ડાઉનલોડ કરી શકે છે.
-            </p>
+            <p>વાલીઓ અને વિદ્યાર્થીઓ બાલવાટિકા થી ધોરણ 8 સુધીના સત્રાંત/વાર્ષિક પરિણામ અને પ્રગતિ અહેવાલ સીધા મોબાઇલ પર જોઈ અને ડાઉનલોડ કરી શકે છે.</p>
           </div>
           <button type="button" class="btn-go result-btn" onclick="openPortal('result')">
-            <span>🎓</span>
+            <span class="btn-ico">🎓</span>
             <span>લાઇવ પરિણામ પોર્ટલ ખોલો →</span>
           </button>
         </div>
@@ -240,17 +246,15 @@
         <div id="teacherPane" style="display:none;">
           <div class="inner-box">
             <h3>🔐 શિક્ષક &amp; આચાર્ય ડિજિટલ પોર્ટલ</h3>
-            <p>
-              પત્રક-A ગુણ એન્ટ્રી, નિપુણ FLN ટ્રેકર (BV–5), પત્રક-B/C પરિણામ, બોનોફાઇડ અને શાળા સંચાલન માટે સુરક્ષિત PIN લોગીન.
-            </p>
+            <p>પત્રક-A ગુણ એન્ટ્રી, નિપુણ FLN ટ્રેકર (BV–5), એકમ કસોટી (QAT), પત્રક-B/C પરિણામ, બોનોફાઇડ અને શાળા સંચાલન માટે સુરક્ષિત PIN લોગીન.</p>
           </div>
           <button type="button" class="btn-go" onclick="openPortal('teacher')">
-            <span>👨‍🏫</span>
+            <span class="btn-ico">👨‍🏫</span>
             <span>શિક્ષક પોર્ટલ લોગીન ખોલો →</span>
           </button>
         </div>
 
-        <div class="foot-meta">તા. વેરાવળ, જિ. ગીર સોમનાથ • UDISE: 24300201601</div>
+        <div class="foot-meta">શ્રી પે સેન્ટર શાળા આદ્રી • ડિજિટલ પરિણામ &amp; શાળા સંચાલન</div>
       </div>
     </section>
   </main>
