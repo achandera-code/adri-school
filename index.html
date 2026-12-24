@@ -301,37 +301,63 @@
     border-top: 1px solid #e2e8f0;
   }
 
-  /* Fullscreen Portal Frame */
+  /* Fullscreen Portal Frame with Clean Top Bar */
   #portalWrap {
     position: fixed;
     inset: 0;
     display: none;
+    flex-direction: column;
     background: #eef4ff;
     z-index: 50;
   }
-  #portalWrap.active { display: block; }
-  #portalFrame {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-    background: #eef4ff;
+  #portalWrap.active { display: flex; }
+  .portal-topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(env(safe-area-inset-top, 0px) + 7px) 12px 7px;
+    background: linear-gradient(90deg, #091a4e, #123592);
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+    box-shadow: 0 2px 10px rgba(9, 26, 78, 0.22);
+    z-index: 60;
   }
-  .fab-home {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 99999;
-    background: linear-gradient(135deg, #0b2265, #1d4ed8);
+  .topbar-home-btn {
+    background: rgba(255, 255, 255, 0.13);
     color: #ffffff;
     border: 1.5px solid #fbbf24;
     border-radius: 999px;
-    padding: 6px 13px;
+    padding: 5px 13px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 800;
-    box-shadow: 0 4px 14px rgba(11, 34, 101, 0.32);
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .topbar-home-btn:active {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(0.97);
+  }
+  .topbar-title {
+    color: #e2ecff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.92;
+  }
+  #portalFrame {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    display: block;
+    background: #eef4ff;
   }
   #frameLoader {
     position: fixed;
@@ -410,7 +436,7 @@
         <div id="teacherPane" style="display:none;">
           <div class="inner-box">
             <h3>🔐 શિક્ષક &amp; આચાર્ય ડિજિટલ પોર્ટલ</h3>
-            <p>વર્ગ અને GR, સ્વ-અધ્યયન + પત્રક-B, નિપુણ FLN ટ્રેકર, પત્રક-C/F પરિણામ, બોનોફાઇડ અને શાળા સંચાલન માટે સુરક્ષિત PIN લોગીન.</p>
+            <p>વર્ગ અને GR, સ્વ-અધ્યયન + પત્રક-B, નિપુણ FLN ટ્રેકર, પત્રક-C/F પરિણામ, બોનાફાઇડ અને શાળા સંચાલન માટે સુરક્ષિત PIN લોગીન.</p>
           </div>
           <button type="button" class="btn-go teacher-btn" onclick="openPortal('teacher')">
             <span class="btn-left">
@@ -432,8 +458,11 @@
   </main>
 
   <div id="portalWrap">
+    <div class="portal-topbar">
+      <button type="button" class="topbar-home-btn" onclick="goHome()">◀ મુખ્ય પેજ</button>
+      <span class="topbar-title" id="topbarTitle">શ્રી પે સેન્ટર શાળા આદ્રી</span>
+    </div>
     <iframe id="portalFrame" src="about:blank" allow="clipboard-read; clipboard-write" allowfullscreen></iframe>
-    <button type="button" class="fab-home" onclick="goHome()">◀ મુખ્ય પેજ</button>
     <div id="frameLoader" class="hidden"><div class="loader-box" id="loaderTxt">ખૂલી રહ્યું છે...</div></div>
   </div>
 
@@ -441,8 +470,8 @@
 
   <script>
     const PORTAL_URLS = {
-      result: "https://script.google.com/macros/s/AKfycbwAM3rHn6hnIKYYo8qKykxmxRNw6XC3ZNoqeicDmr4OEdE8qJnRPF4adDCj1QsdeJTj0g/exec",
-      teacher: "https://script.google.com/macros/s/AKfycbxLxvtc_AN0vEpUSLz-HsUqOa9vbhjmFdpco5-t78aie7Zr2pGjMU7pVWT-bLagUlYQ/exec?page=teacher"
+      result: "https://script.google.com/macros/s/AKfycbwAM3rHn6hnIKYYo8qKykxmxRNw6XC3ZNoqeicDmr4OEdE8qJnRPF4adDCj1QsdeJTj0g/exec?embed=1",
+      teacher: "https://script.google.com/macros/s/AKfycbxLxvtc_AN0vEpUSLz-HsUqOa9vbhjmFdpco5-t78aie7Zr2pGjMU7pVWT-bLagUlYQ/exec?page=teacher&embed=1"
     };
 
     const homeView = document.getElementById("homeView");
@@ -514,6 +543,12 @@
     function openPortal(mode, skipHistory) {
       const url = PORTAL_URLS[mode];
       if (!url) return;
+      const tbTitle = document.getElementById("topbarTitle");
+      if (tbTitle) {
+        tbTitle.textContent = mode === "result"
+          ? "🎓 પરિણામ પોર્ટલ"
+          : "👨‍🏫 શિક્ષક પોર્ટલ";
+      }
       loaderTxt.textContent = mode === "result"
         ? "પરિણામ પોર્ટલ ખૂલી રહ્યું છે..."
         : "શિક્ષક પોર્ટલ ખૂલી રહ્યું છે...";
